@@ -1,0 +1,6 @@
+{
+  "name": "Clínica Alínea · Estética Natural",
+  "description": "Clínica de estética facial e corporal guiada pela filosofia menos é mais em São José dos Campos, no Jardim Aquarius.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

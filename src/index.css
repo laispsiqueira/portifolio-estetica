@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #E6DDD5;
+  --color-sand: #D8CCC2;
+  --color-stone: #CBBAB4;
+  --color-mauve-card: #D7C7C4;
+  --color-mauve-soft: #D6C6C6;
+  --color-hairline: #BFAEA8;
+  --color-ink: #2B1F23;
+  --color-muted: #554448;
+  --color-subtle: #6B585E;
+  --color-plum: #5E3A47;
+  --color-plum-hover: #4A2D37;
+  --color-mauve: #8A6471;
+  --color-deep: #312328;
+  --color-deep-card: #34242A;
+  --color-footer: #2A1E22;
+  --color-whatsapp: #2C624A;
+  --color-whatsapp-hover: #234F3C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom calm range input styling for before/after accessibility */
+.slider-range-overlay {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.slider-range-overlay::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  cursor: ew-resize;
+  background: transparent;
+}
+
+.slider-range-overlay::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  cursor: ew-resize;
+  background: transparent;
+  border: none;
+}
+
+/* Subtle fade-in for drawers and transitions (compositor only) */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-reveal {
+  animation: softReveal 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
