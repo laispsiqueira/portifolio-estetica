@@ -15,8 +15,6 @@ interface BagDrawerProps {
   onRemoveItem: (procedureId: string) => void;
   onClearBag: () => void;
   onClose: () => void;
-  onWhatsAppOpen: (context: string) => void;
-  onMessageCopied: () => void;
 }
 
 export function BagDrawer({
@@ -26,8 +24,6 @@ export function BagDrawer({
   onRemoveItem,
   onClearBag,
   onClose,
-  onWhatsAppOpen,
-  onMessageCopied,
 }: BagDrawerProps) {
   const [patientName, setPatientName] = useState('');
   const [notes, setNotes] = useState('');
@@ -91,7 +87,6 @@ export function BagDrawer({
     try {
       await navigator.clipboard.writeText(whatsappMessage);
       setCopied(true);
-      onMessageCopied();
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
@@ -304,7 +299,6 @@ export function BagDrawer({
               href={buildWhatsAppUrl(whatsappMessage, selectedUnit.whatsappDigits)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => onWhatsAppOpen(`Sacola (${enrichedItems.length} itens)`)}
               className="mt-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-[14px] font-medium text-[#F3ECE7] bg-[#2C624A] hover:bg-[#234F3C] rounded-sm transition-colors"
             >
               <MessageCircle className="w-4 h-4" strokeWidth={1.7} />

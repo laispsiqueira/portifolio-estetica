@@ -4,15 +4,11 @@ import { BEFORE_AFTER_CASES, PROCEDURES } from '../data/clinicData';
 import { SafeImage } from './SafeImage';
 
 interface BeforeAfterSectionProps {
-  onCompareLogged: (caseTitle: string, position: number) => void;
-  onCaseChanged: (caseTitle: string) => void;
   onInspectProcedure: (procedureId: string) => void;
   onAddProcedure: (procedureId: string) => void;
 }
 
 export function BeforeAfterSection({
-  onCompareLogged,
-  onCaseChanged,
   onInspectProcedure,
   onAddProcedure,
 }: BeforeAfterSectionProps) {
@@ -44,15 +40,12 @@ export function BeforeAfterSection({
   };
 
   const handlePointerUp = () => {
-    if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
-    onCompareLogged(currentCase.title, sliderPercent);
   };
 
   const selectCase = (idx: number) => {
     setActiveIndex(idx);
     setSliderPercent(50);
-    onCaseChanged(BEFORE_AFTER_CASES[idx].title);
   };
 
   return (
@@ -169,8 +162,6 @@ export function BeforeAfterSection({
                 value={sliderPercent}
                 aria-label={`Comparador antes e depois para ${currentCase.title}`}
                 onChange={(e) => setSliderPercent(Number(e.target.value))}
-                onKeyUp={() => onCompareLogged(currentCase.title, sliderPercent)}
-                onMouseUp={() => onCompareLogged(currentCase.title, sliderPercent)}
                 className="slider-range-overlay absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
               />
             </div>

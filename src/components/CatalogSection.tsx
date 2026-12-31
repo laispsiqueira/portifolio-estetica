@@ -8,8 +8,6 @@ interface CatalogSectionProps {
   bag: BagItem[];
   onInspectProcedure: (procedure: Procedure) => void;
   onAddProcedure: (procedure: Procedure) => void;
-  onFilterLogged: (categoryLabel: string) => void;
-  onSearchLogged: (query: string) => void;
 }
 
 type SortKey = 'destaques' | 'menor-preco' | 'maior-preco' | 'duracao';
@@ -18,8 +16,6 @@ export function CatalogSection({
   bag,
   onInspectProcedure,
   onAddProcedure,
-  onFilterLogged,
-  onSearchLogged,
 }: CatalogSectionProps) {
   const [category, setCategory] = useState<ProcedureCategory>('todos');
   const [search, setSearch] = useState('');
@@ -58,16 +54,8 @@ export function CatalogSection({
     }
   }, [category, search, sortBy]);
 
-  const handleCategoryChange = (next: ProcedureCategory, label: string) => {
+  const handleCategoryChange = (next: ProcedureCategory) => {
     setCategory(next);
-    onFilterLogged(label);
-  };
-
-  const handleSearchBlur = () => {
-    const trimmed = search.trim();
-    if (trimmed.length >= 2) {
-      onSearchLogged(trimmed);
-    }
   };
 
   return (
@@ -107,7 +95,7 @@ export function CatalogSection({
                   role="tab"
                   type="button"
                   aria-selected={active}
-                  onClick={() => handleCategoryChange(tab.id, tab.label)}
+                  onClick={() => handleCategoryChange(tab.id)}
                   className={`px-3 py-1.5 text-[13px] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#5E3A47] text-[#F3ECE7] font-medium border border-[#5E3A47]'
@@ -130,7 +118,6 @@ export function CatalogSection({
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                onBlur={handleSearchBlur}
                 placeholder="Buscar queixa ou procedimento"
                 aria-label="Buscar procedimentos no catálogo"
                 className="w-full sm:w-[230px] pl-9 pr-8 py-2 text-[13px] bg-[#D8CCC2]/80 border border-[#BFAEA8] rounded-sm text-[#2B1F23] placeholder:text-[#6B585E] focus:border-[#5E3A47] focus:outline-none transition-colors"

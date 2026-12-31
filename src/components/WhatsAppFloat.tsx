@@ -4,7 +4,6 @@ import { buildWhatsAppUrl, CLINIC_PHONE_DISPLAY } from '../data/clinicData';
 
 interface WhatsAppFloatProps {
   selectedUnitName: string;
-  onWhatsAppOpen: (context: string) => void;
 }
 
 const QUICK_TOPICS = [
@@ -25,14 +24,11 @@ const QUICK_TOPICS = [
   },
 ];
 
-export function WhatsAppFloat({ selectedUnitName, onWhatsAppOpen }: WhatsAppFloatProps) {
+export function WhatsAppFloat({ selectedUnitName }: WhatsAppFloatProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div
-      data-heatmap-ignore="true"
-      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2.5"
-    >
+    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2.5">
       {open && (
         <div className="w-[300px] sm:w-[320px] bg-[#E6DDD5] border border-[#BFAEA8] rounded-sm shadow-lg overflow-hidden animate-soft-reveal">
           <div className="px-4 py-3 bg-[#D8CCC2] border-b border-[#BFAEA8] flex items-center justify-between">
@@ -61,10 +57,7 @@ export function WhatsAppFloat({ selectedUnitName, onWhatsAppOpen }: WhatsAppFloa
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => {
-                  onWhatsAppOpen(`Atalho flutuante: ${topic.context}`);
-                  setOpen(false);
-                }}
+                onClick={() => setOpen(false)}
                 className="px-3.5 py-2.5 text-[13px] text-[#2B1F23] bg-[#D8CCC2]/60 hover:bg-[#D8CCC2] border border-[#BFAEA8] rounded-sm transition-colors text-left"
               >
                 {topic.label}

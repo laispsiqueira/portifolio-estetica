@@ -581,15 +581,6 @@ export const CLINIC_UNITS: ClinicUnit[] = [
   },
 ];
 
-export const TRACKED_SECTIONS = [
-  { id: 'inicio', label: 'Abertura' },
-  { id: 'resultados', label: 'Antes e Depois' },
-  { id: 'filosofia', label: 'Filosofia' },
-  { id: 'catalogo', label: 'Catálogo' },
-  { id: 'quiz', label: 'Quiz de Cuidados' },
-  { id: 'unidades', label: 'Unidades' },
-] as const;
-
 export function formatCurrencyBRL(value: number): string {
   return value.toLocaleString('pt-BR', {
     style: 'currency',

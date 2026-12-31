@@ -11,22 +11,14 @@ import { QuizRecommendation } from '../types/clinic';
 
 interface QuizSectionProps {
   selectedUnitName: string;
-  onStepCompleted: (stepIndex: number, optionLabel: string) => void;
-  onQuizCompleted: (summary: string, recommendedIds: string[]) => void;
-  onQuizReset: () => void;
   onAddProcedure: (procedureId: string) => void;
   onInspectProcedure: (procedureId: string) => void;
-  onWhatsAppOpen: (context: string) => void;
 }
 
 export function QuizSection({
   selectedUnitName,
-  onStepCompleted,
-  onQuizCompleted,
-  onQuizReset,
   onAddProcedure,
   onInspectProcedure,
-  onWhatsAppOpen,
 }: QuizSectionProps) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -62,31 +54,14 @@ export function QuizSection({
     }));
   }, [answers, completed]);
 
-  const handleSelectOption = (questionId: string, optionId: string, optionLabel: string) => {
+  const handleSelectOption = (questionId: string, optionId: string) => {
     const nextAnswers = { ...answers, [questionId]: optionId };
     setAnswers(nextAnswers);
-    onStepCompleted(step + 1, optionLabel);
 
     if (step < QUIZ_QUESTIONS.length - 1) {
       window.setTimeout(() => setStep((s) => s + 1), 160);
     } else {
       setCompleted(true);
-      const complaintLabel =
-        QUIZ_QUESTIONS[0].options.find((o) => o.id === nextAnswers.queixa)?.label ?? '';
-      const computedScores: Record<string, number> = {};
-      QUIZ_QUESTIONS.forEach((q) => {
-        const opt = q.options.find((o) => o.id === nextAnswers[q.id]);
-        if (opt) {
-          Object.entries(opt.weights).forEach(([id, w]) => {
-            computedScores[id] = (computedScores[id] ?? 0) + w;
-          });
-        }
-      });
-      const topIds = [...PROCEDURES]
-        .sort((a, b) => (computedScores[b.id] ?? 0) - (computedScores[a.id] ?? 0))
-        .slice(0, 3)
-        .map((p) => p.id);
-      onQuizCompleted(complaintLabel, topIds);
     }
   };
 
@@ -94,7 +69,6 @@ export function QuizSection({
     setAnswers({});
     setStep(0);
     setCompleted(false);
-    onQuizReset();
   };
 
   const handleAddAllRecommended = () => {
@@ -193,9 +167,7 @@ export function QuizSection({
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() =>
-                          handleSelectOption(currentQuestion.id, opt.id, opt.label)
-                        }
+                        onClick={() => handleSelectOption(currentQuestion.id, opt.id)}
                         className={`text-left p-5 rounded-sm border transition-colors duration-150 flex flex-col justify-between gap-2 min-h-[108px] ${
                           selected
                             ? 'bg-[#5E3A47] border-[#CFAAB4] text-[#F3ECE7]'
@@ -319,7 +291,6 @@ export function QuizSection({
                     href={buildWhatsAppUrl(whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => onWhatsAppOpen('Resultado do Quiz')}
                     className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-medium text-[#F3ECE7] bg-[#2C624A] hover:bg-[#234F3C] rounded-sm transition-colors whitespace-nowrap"
                   >
                     <MessageCircle className="w-4 h-4" strokeWidth={1.7} />

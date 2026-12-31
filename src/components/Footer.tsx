@@ -1,10 +1,6 @@
 import { CLINIC_PHONE_DISPLAY, CLINIC_UNITS } from '../data/clinicData';
 
-interface FooterProps {
-  onOpenHeatmapPanel: () => void;
-}
-
-export function Footer({ onOpenHeatmapPanel }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-[#2A1E22] text-[#EFE6E0] border-t border-[#433138]">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 py-14">
@@ -72,34 +68,22 @@ export function Footer({ onOpenHeatmapPanel }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#433138] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-[#A8959A]">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p>
-              2026 Clínica Alínea · Marca, endereços e telefone fictícios para demonstração.
-            </p>
-            <span aria-hidden="true">·</span>
-            <p>
-              Site criado por{' '}
-              <a
-                href="https://simplifier.com.br"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#DFC8CE] hover:text-[#EFE6E0] underline underline-offset-2 transition-colors"
-              >
-                Simplifier
-              </a>
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenHeatmapPanel}
-            data-heatmap-ignore="true"
-            className="text-left sm:text-right text-[#A8959A] hover:text-[#EFE6E0] transition-colors underline-offset-4 hover:underline"
-            title="Atalho: Ctrl+Shift+H (ou Cmd+Shift+H)"
-          >
-            Painel interno
-          </button>
+        <div className="mt-12 pt-6 border-t border-[#433138] flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#A8959A]">
+          <p>
+            2026 Clínica Alínea · Marca, endereços e telefone fictícios para demonstração.
+          </p>
+          <span aria-hidden="true">·</span>
+          <p>
+            Site criado por{' '}
+            <a
+              href="https://simplifier.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#DFC8CE] hover:text-[#EFE6E0] underline underline-offset-2 transition-colors"
+            >
+              Simplifier
+            </a>
+          </p>
         </div>
       </div>
     </footer>

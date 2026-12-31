@@ -165,4 +165,3 @@ Gostaria de agendar minha avaliação presencial.
 * **Endereço:** Av. Cassiano Ricardo, 9999, São José dos Campos, SP
 * **Aviso:** 2026 Clínica Alínea · Marca, endereços e telefone fictícios para demonstração.
 * **Crédito:** Site criado por [Simplifier](https://simplifier.com.br)
-* **Acesso discreto:** Painel interno *(atalho: Ctrl+Shift+H / Cmd+Shift+H)*

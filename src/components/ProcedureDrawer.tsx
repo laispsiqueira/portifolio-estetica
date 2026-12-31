@@ -9,7 +9,6 @@ interface ProcedureDrawerProps {
   selectedUnitName: string;
   onClose: () => void;
   onAddWithQuantity: (procedure: Procedure, quantity: number) => void;
-  onWhatsAppOpen: (context: string) => void;
 }
 
 export function ProcedureDrawer({
@@ -17,7 +16,6 @@ export function ProcedureDrawer({
   selectedUnitName,
   onClose,
   onAddWithQuantity,
-  onWhatsAppOpen,
 }: ProcedureDrawerProps) {
   const [quantity, setQuantity] = useState(1);
 
@@ -241,7 +239,6 @@ export function ProcedureDrawer({
               href={buildWhatsAppUrl(directWaMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => onWhatsAppOpen(`Detalhe: ${procedure.name}`)}
               className="inline-flex items-center justify-center gap-2 px-4 py-3 text-[13px] font-medium text-[#2B1F23] border border-[#2C624A]/50 bg-[#E6DDD5] hover:bg-[#D4DDD6] rounded-sm transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 text-[#2C624A]" strokeWidth={1.7} />

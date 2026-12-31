@@ -1,11 +1,7 @@
 import { ExternalLink, MapPin, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, CLINIC_UNITS } from '../data/clinicData';
 
-interface LocationsSectionProps {
-  onWhatsAppOpen: (context: string) => void;
-}
-
-export function LocationsSection({ onWhatsAppOpen }: LocationsSectionProps) {
+export function LocationsSection() {
   const activeUnit = CLINIC_UNITS[0];
 
   const unitMessage = `Olá, equipe Clínica Alínea! Gostaria de verificar horários disponíveis para avaliação na ${activeUnit.name} (${activeUnit.address}).`;
@@ -177,7 +173,6 @@ export function LocationsSection({ onWhatsAppOpen }: LocationsSectionProps) {
                 href={buildWhatsAppUrl(unitMessage, activeUnit.whatsappDigits)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => onWhatsAppOpen(`Agendamento: ${activeUnit.name}`)}
                 className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-[13px] font-medium text-[#F3ECE7] bg-[#2C624A] hover:bg-[#234F3C] rounded-sm transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" strokeWidth={1.7} />
